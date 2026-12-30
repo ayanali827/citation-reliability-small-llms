@@ -100,9 +100,9 @@ If I had one weekend and no compute, I would do the first option. If I had a res
 
 ## Limitations
 
-- **Audit pending.** I ran the verification automatically with `SIM_THRESHOLD = 0.90` on title similarity. Crossref and OpenAlex do not index every paper. A sample of 30 `FABRICATED` rows was drawn for manual checking; the false-alarm rate is reported in `audit_sample.csv` and summarised here as [X/30 = Y, 95% CI ...]. [Update this number once you fill the audit.]
+- **Verification under review.** No manual audit has been completed. The published `verified.csv` (humains-junior) has no OpenAlex matches and labels some real papers as `FABRICATED`. Treat all rates in this README as provisional until verification is re-run and a manual sample is checked.
 - **Floor effect in B and C.** Both are near zero for both models. This is why I cannot say whether recency matters separately from niche-ness.
-- **Titles with wrong authors may still be labelled `REAL_OK`.** The verifier does not check authors or years. The A results are therefore an upper bound on correctness; the real error rate is higher.
+- **Titles with wrong authors may still be labelled `REAL_OK`.** The verifier does not check authors or years.
 - **The similarity threshold is a design choice.** 0.90 was picked before the runs. A different value would shift some boundary cases between `REAL_OK` and `FABRICATED`.
 - **One template pair.** Two phrasings. A different phrasing might produce different rates. The two are averaged in the topic-level analysis.
 - **humains-junior output was written to a Windows path.** The `output.jsonl` for that model is not included in this bucket. Its `verified.csv` and label counts are.
@@ -110,7 +110,7 @@ If I had one weekend and no compute, I would do the first option. If I had a res
 ## Files
 
 - `prompts.jsonl` — 90 prompts (15 topics × 2 templates × 3 conditions)
-- `outputs.jsonl` — raw Phi-3-mini responses
+- `output.jsonl` — raw humains-junior responses
 - `verified.csv` — one row per reference, with label and match info
 - `Inpris-humains-junior.ipynb`, `microsoftPhi-3-mini-4k-instruct.ipynb` — the run notebooks
 
